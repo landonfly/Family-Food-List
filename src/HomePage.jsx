@@ -3,6 +3,16 @@ import { useNavigate } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 import { getDeviceToken } from './deviceToken'
 
+// A few example prompts spanning different uses, so people see the app works for
+// anything — not just food. Tapping one fills the title box. Edit these freely.
+const EXAMPLE_PROMPTS = [
+  'What do you want from Costco?',
+  'What should we bring to the BBQ?',
+  'Gift ideas for Mom',
+  'Packing list for the trip',
+  'Snacks for movie night',
+]
+
 function HomePage() {
   // The title typed into the input box.
   const [title, setTitle] = useState('')
@@ -37,9 +47,9 @@ function HomePage() {
 
   return (
     <main>
-      <h1>🍔 GrubList</h1>
+      <h1>📋 GrubList</h1>
       <p className="tagline">
-        Create a list, then share the link so others can add to it.
+        Create a list, share the link, and let anyone add to it — no login.
       </p>
 
       <div className="add-row">
@@ -47,11 +57,25 @@ function HomePage() {
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder="What do you want from McDonald's?"
+          placeholder="Name your list…"
         />
         <button type="button" onClick={handleCreate}>
           Create list
         </button>
+      </div>
+
+      <p className="examples-label">Need an idea? Tap one:</p>
+      <div className="examples">
+        {EXAMPLE_PROMPTS.map((example) => (
+          <button
+            type="button"
+            className="chip"
+            key={example}
+            onClick={() => setTitle(example)}
+          >
+            {example}
+          </button>
+        ))}
       </div>
     </main>
   )

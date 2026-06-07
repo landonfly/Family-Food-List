@@ -205,7 +205,7 @@ function ListPage() {
       </div>
 
       {items.length === 0 ? (
-        <p className="empty">Nothing here yet — add the first item above! 🍔</p>
+        <p className="empty">Nothing here yet — add the first item above! 📝</p>
       ) : (
         <ul>
           {items.map((item) => (

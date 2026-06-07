@@ -177,3 +177,32 @@ ul {
   border: 1px dashed #ead9c5;
   border-radius: 14px;
 }
+
+/* ===== Example prompt chips (home page) ===== */
+.examples-label {
+  margin: 0 0 8px;
+  color: #7a6a5d;
+  font-size: 0.9rem;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Small, soft, tappable chip — overrides the default orange button look. */
+.chip {
+  background: #fff3e3;
+  color: #b45309;
+  border: 1px solid #f3c9a3;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  min-height: 0;
+  border-radius: 999px;
+}
+
+.chip:hover {
+  background: #ffe9d2;
+}
