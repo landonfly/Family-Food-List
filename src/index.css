@@ -1,8 +1,12 @@
 :root {
-  font-family: system-ui, sans-serif;
-  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Keep our warm theme consistent even if the phone is in dark mode. */
+  color-scheme: light;
 }
 
 body {
   margin: 0;
+  background: #fff8f0; /* soft cream */
+  color: #2b2018; /* warm dark text */
+  -webkit-font-smoothing: antialiased;
 }

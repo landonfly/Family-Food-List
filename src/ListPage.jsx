@@ -1,19 +1,29 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { supabase } from './supabaseClient'
+import { getDeviceToken } from './deviceToken'
+import { getNameColor } from './nameColors'
 
 function ListPage() {
   // Read the list id from the URL (the :id part of /list/:id).
   const { id } = useParams()
 
+  // This device's identity token (created once, saved in localStorage).
+  const deviceToken = getDeviceToken()
+
   // The list's title, shown as the heading.
   const [title, setTitle] = useState('')
+  // The token of whoever created this list (so the creator can delete anything).
+  const [creatorToken, setCreatorToken] = useState('')
   // The current text typed in the input box.
   const [text, setText] = useState('')
   // The list of items, loaded from the database.
   const [items, setItems] = useState([])
   // Whether the link was just copied (to show a little message).
   const [copied, setCopied] = useState(false)
+  // This person's name, remembered on this device via localStorage.
+  // Starts as whatever was saved before, or empty if nothing is saved yet.
+  const [name, setName] = useState(() => localStorage.getItem('grublistName') || '')
 
   // Load this list's title from the database.
   async function loadList() {
@@ -28,6 +38,7 @@ function ListPage() {
       return
     }
     setTitle(data.title)
+    setCreatorToken(data.creator_token)
   }
 
   // Load all items for this list from the database.
@@ -53,6 +64,53 @@ function ListPage() {
     loadItems()
   }, [id])
 
+  // Subscribe to live changes on this list's items, so the screen updates
+  // automatically when anyone adds, checks, or deletes an item.
+  useEffect(() => {
+    const channel = supabase
+      .channel('items-' + id)
+      .on(
+        'postgres_changes',
+        {
+          event: '*', // insert, update, and delete
+          schema: 'public',
+          table: 'items',
+          filter: 'list_id=eq.' + id, // only this list's items
+        },
+        () => {
+          // Something changed — reload so the screen matches the database
+          // (this also keeps the checked-items-at-the-bottom sorting correct).
+          loadItems()
+        }
+      )
+      .subscribe()
+
+    // Clean up: close this connection when leaving the page or changing lists.
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [id])
+
+  // The first time this device opens a list, ask for a name once and remember it.
+  useEffect(() => {
+    // Read localStorage as the single source of truth. If a name is already
+    // stored, do nothing. If the effect runs twice, the first run saves the
+    // name and the second run sees it here and skips the prompt.
+    const stored = localStorage.getItem('grublistName')
+    if (stored) {
+      return
+    }
+
+    const entered = window.prompt(
+      'What is your name? (so others can see who added each item)'
+    )
+    if (entered && entered.trim() !== '') {
+      const cleanName = entered.trim()
+      localStorage.setItem('grublistName', cleanName)
+      setName(cleanName)
+    }
+  }, [])
+
   // Runs when the Add button is clicked.
   async function handleAdd() {
     // Ignore empty or whitespace-only input.
@@ -61,9 +119,15 @@ function ListPage() {
     }
 
     // Insert the new item into the database, using the id from the URL.
+    // Store null (not an empty string) if we don't have a name.
     const { error } = await supabase
       .from('items')
-      .insert({ list_id: id, text: text })
+      .insert({
+        list_id: id,
+        text: text,
+        name: name || null,
+        owner_token: deviceToken,
+      })
 
     if (error) {
       console.error('Could not add item:', error)
@@ -114,14 +178,21 @@ function ListPage() {
 
   return (
     <main>
-      <h1>{title}</h1>
+      <div className="list-header">
+        <h1>{title}</h1>
+        <div>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleCopyLink}
+          >
+            Copy link
+          </button>
+          {copied && <span className="copied-msg">Link copied!</span>}
+        </div>
+      </div>
 
-      <button type="button" onClick={handleCopyLink}>
-        Copy link
-      </button>
-      {copied && <span> Link copied!</span>}
-
-      <div>
+      <div className="add-row">
         <input
           type="text"
           value={text}
@@ -133,29 +204,49 @@ function ListPage() {
         </button>
       </div>
 
-      <ul>
-        {items.map((item) => (
-          <li key={item.id}>
-            <input
-              type="checkbox"
-              checked={item.checked}
-              onChange={() => handleToggle(item)}
-            />
-            <span
-              style={
-                item.checked
-                  ? { textDecoration: 'line-through', opacity: 0.5 }
-                  : undefined
-              }
-            >
-              {item.text}
-            </span>
-            <button type="button" onClick={() => handleDelete(item)}>
-              Delete
-            </button>
-          </li>
-        ))}
-      </ul>
+      {items.length === 0 ? (
+        <p className="empty">Nothing here yet — add the first item above! 🍔</p>
+      ) : (
+        <ul>
+          {items.map((item) => (
+            <li key={item.id} className="item-row">
+              <input
+                type="checkbox"
+                className="item-check"
+                checked={item.checked}
+                onChange={() => handleToggle(item)}
+              />
+              <span className={item.checked ? 'item-text done' : 'item-text'}>
+                {item.text}
+              </span>
+              {item.name && (
+                <span
+                  className="item-name"
+                  style={{
+                    background: getNameColor(item.name).bg,
+                    color: getNameColor(item.name).text,
+                  }}
+                >
+                  {item.name}
+                </span>
+              )}
+              {/* Show Delete only if this device added the item, OR this device
+                  created the list. (UI-level only — see deviceToken.js.) */}
+              {(item.owner_token === deviceToken ||
+                creatorToken === deviceToken) && (
+                <button
+                  type="button"
+                  className="delete-btn"
+                  aria-label="Delete item"
+                  onClick={() => handleDelete(item)}
+                >
+                  ✕
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   )
 }
