@@ -176,11 +176,40 @@ function ListPage() {
     setCopied(true)
   }
 
+  // Share the list. On phones this opens the native share sheet (Messages,
+  // WhatsApp, etc.). On browsers without the Web Share API (most desktops),
+  // it falls back to copying the link.
+  async function handleShare() {
+    const shareData = {
+      title: title,
+      text: `Add your items to "${title}":`,
+      url: window.location.href,
+    }
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData)
+      } catch (err) {
+        // The user closed the share sheet (or it failed) — nothing to do.
+      }
+    } else {
+      // No share sheet available — copy the link instead.
+      handleCopyLink()
+    }
+  }
+
   return (
     <main>
       <div className="list-header">
         <h1>{title}</h1>
-        <div>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleShare}
+          >
+            Share
+          </button>
           <button
             type="button"
             className="btn-secondary"

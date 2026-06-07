@@ -81,13 +81,21 @@ button:active {
   background: #fff3e9;
 }
 
-/* ===== List header (title + copy link) ===== */
+/* ===== List header (title + share / copy link) ===== */
 .list-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* Keep the Share and Copy link buttons side by side with a small gap. */
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .copied-msg {
