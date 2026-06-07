@@ -67,8 +67,11 @@ button:active {
   width: 100%;
 }
 
-/* Secondary button (Copy link): outlined, not filled. */
+/* Secondary button (Share / Copy link): outlined, not filled. */
 .btn-secondary {
+  display: inline-flex; /* lets the icon sit beside the label */
+  align-items: center; /* vertically center icon with the words */
+  gap: 6px; /* small space between icon and label */
   background: #ffffff;
   color: #c2410c;
   border: 1px solid #f3c9a3;
@@ -79,6 +82,12 @@ button:active {
 
 .btn-secondary:hover {
   background: #fff3e9;
+}
+
+/* Small icon that takes on the button's text color in every state. */
+.btn-secondary svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* ===== List header (title + share / copy link) ===== */
