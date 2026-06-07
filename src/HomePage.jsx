@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 import { getDeviceToken } from './deviceToken'
+import { APP_NAME, APP_TAGLINE } from './appConfig'
 
 // A few example prompts spanning different uses, so people see the app works for
 // anything — not just food. Tapping one fills the title box. Edit these freely.
@@ -47,10 +48,8 @@ function HomePage() {
 
   return (
     <main>
-      <h1>📋 GrubList</h1>
-      <p className="tagline">
-        Create a list, share the link, and let anyone add to it — no login.
-      </p>
+      <h1>📋 {APP_NAME}</h1>
+      <p className="tagline">{APP_TAGLINE}</p>
 
       <div className="add-row">
         <input

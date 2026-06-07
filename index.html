@@ -4,27 +4,45 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- ============================================================
+         APP NAME & SHARE-CARD TEXT — edit here to rename the app or
+         change the link-preview wording. This is the ONE place for the
+         name in the static HTML. (The in-app name lives in
+         src/appConfig.js.) If your live domain is not the SITE URL
+         below, update the two absolute URLs to match.
+         SITE URL: https://family-food-list.vercel.app
+         ============================================================ -->
     <title>GrubList — shared lists anyone can add to</title>
     <meta
       name="description"
-      content="Make a shared list anyone can add to — no login needed. Create a list, share the link, and everyone adds their items."
+      content="Make a shared list anyone can add to — no login needed."
     />
 
-    <!-- Link preview when shared (Open Graph: texts, Facebook, etc.) -->
+    <!-- Open Graph (texts/iMessage, Facebook, Slack, etc.) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="GrubList — shared lists anyone can add to" />
     <meta
       property="og:description"
       content="Make a shared list anyone can add to — no login needed."
     />
+    <meta property="og:url" content="https://family-food-list.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://family-food-list.vercel.app/og-image.png"
+    />
 
-    <!-- Link preview on Twitter/X -->
-    <meta name="twitter:card" content="summary" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="GrubList — shared lists anyone can add to" />
     <meta
       name="twitter:description"
       content="Make a shared list anyone can add to — no login needed."
     />
+    <meta
+      name="twitter:image"
+      content="https://family-food-list.vercel.app/og-image.png"
+    />
+    <!-- ============================================================ -->
   </head>
   <body>
     <div id="root"></div>
