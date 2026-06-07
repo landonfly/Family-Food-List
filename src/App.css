@@ -1,0 +1,33 @@
+main {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 0 16px;
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+input {
+  padding: 8px;
+  font-size: 1rem;
+  width: 70%;
+  margin-right: 8px;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+ul {
+  margin-top: 24px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
