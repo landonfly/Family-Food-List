@@ -36,6 +36,8 @@ function ListPage() {
       .from('items')
       .select()
       .eq('list_id', id)
+      // Unchecked items first (false before true), then oldest-to-newest.
+      .order('checked')
       .order('created_at')
 
     if (error) {
@@ -73,6 +75,37 @@ function ListPage() {
     loadItems()
   }
 
+  // Runs when an item's checkbox is clicked. Flips checked true/false.
+  async function handleToggle(item) {
+    const { error } = await supabase
+      .from('items')
+      .update({ checked: !item.checked })
+      .eq('id', item.id)
+
+    if (error) {
+      console.error('Could not update item:', error)
+      return
+    }
+
+    // Reload so the screen (and the sort order) matches the database.
+    loadItems()
+  }
+
+  // Runs when an item's Delete button is clicked. Removes it from the database.
+  async function handleDelete(item) {
+    const { error } = await supabase
+      .from('items')
+      .delete()
+      .eq('id', item.id)
+
+    if (error) {
+      console.error('Could not delete item:', error)
+      return
+    }
+
+    loadItems()
+  }
+
   // Copy the current page URL to the clipboard.
   async function handleCopyLink() {
     await navigator.clipboard.writeText(window.location.href)
@@ -102,7 +135,25 @@ function ListPage() {
 
       <ul>
         {items.map((item) => (
-          <li key={item.id}>{item.text}</li>
+          <li key={item.id}>
+            <input
+              type="checkbox"
+              checked={item.checked}
+              onChange={() => handleToggle(item)}
+            />
+            <span
+              style={
+                item.checked
+                  ? { textDecoration: 'line-through', opacity: 0.5 }
+                  : undefined
+              }
+            >
+              {item.text}
+            </span>
+            <button type="button" onClick={() => handleDelete(item)}>
+              Delete
+            </button>
+          </li>
         ))}
       </ul>
     </main>

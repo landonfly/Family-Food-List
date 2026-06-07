@@ -9,7 +9,7 @@ h1 {
   font-size: 1.5rem;
 }
 
-input {
+input[type="text"] {
   padding: 8px;
   font-size: 1rem;
   width: 70%;
@@ -24,10 +24,25 @@ button {
 
 ul {
   margin-top: 24px;
-  padding-left: 20px;
+  padding: 0;
+  list-style: none;
 }
 
 li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 8px;
   font-size: 1.1rem;
+}
+
+/* Let the item text take the free space, pushing Delete to the right. */
+li span {
+  flex: 1;
+}
+
+/* Smaller Delete button so it doesn't dominate the row. */
+li button {
+  padding: 4px 10px;
+  font-size: 0.85rem;
 }
