@@ -1,12 +1,230 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Every color, shadow, and font in the app is named here once. The rest of
+   the CSS (App.css) only ever says var(--name), so changing a value here
+   changes it everywhere.
+   ========================================================================== */
 :root {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  /* Keep our warm theme consistent even if the phone is in dark mode. */
-  color-scheme: light;
+  /* Tell the browser we style both light and dark mode ourselves. */
+  color-scheme: light dark;
+
+  /* ----- Fonts -----
+     Fraunces (a friendly serif, loaded in index.html) is used for headings
+     and the logo. Everything else uses the device's own system font, which
+     shows instantly with nothing to download. */
+  --font-display: 'Fraunces', 'Fraunces Fallback', Georgia, 'Times New Roman',
+    serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    sans-serif;
+
+  /* ----- Page and surfaces (light mode) ----- */
+  --bg: #fbf3e7; /* warm cream "paper" behind everything */
+  --bg-glow-1: rgba(255, 190, 130, 0.38); /* soft peach glow, top right */
+  --bg-glow-2: rgba(255, 224, 150, 0.3); /* soft honey glow, top left */
+  --surface: #fffdf9; /* cards, inputs */
+  --surface-sunken: #f5eadb; /* quiet fills: disabled buttons, skeletons */
+  --surface-hover: #f8efe2; /* hover fill on quiet buttons and rows */
+  --surface-done: #fbf5ec; /* rows that have been checked off */
+
+  /* ----- Text ----- */
+  --ink: #2a1d14; /* main text: dark espresso brown */
+  --ink-muted: #6b594b; /* secondary text */
+  --ink-faint: #7a6858; /* placeholders, checked-off items, quiet icons */
+
+  /* ----- Lines ----- */
+  --line: #eadbc8; /* hairlines between rows, card edges */
+  --line-strong: #9a836f; /* edges of inputs and checkboxes (easy to see) */
+
+  /* ----- Brand color (persimmon orange) ----- */
+  --accent: #c2410c; /* filled buttons — dark enough for white text */
+  --accent-hover: #a23609;
+  --on-accent: #ffffff; /* text on top of --accent */
+  --accent-ink: #b03a0a; /* orange used AS text or icons */
+  --accent-bright: #ea580c; /* decoration only: logo, progress bar */
+  --accent-soft: #fde6d3; /* pale orange fill */
+  --accent-soft-hover: #fbd8bd;
+  --accent-soft-ink: #96330b; /* text on the pale orange fill */
+  --accent-disabled-ink: #b5673f; /* label of a button that is switched off */
+  --ring: rgba(194, 65, 12, 0.22); /* soft glow around a focused input */
+  --focus: #b03a0a; /* keyboard focus outline */
+
+  /* ----- Checkbox ----- */
+  --check: #c2410c;
+  /* The little tick, drawn as an inline SVG image. */
+  --check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.4l3 3 6-6.4'/%3E%3C/svg%3E");
+
+  /* ----- Status colors ----- */
+  --danger: #b42318;
+  --danger-soft: #fde5e1;
+  --success: #2c7a4b;
+
+  /* ----- Toast (pop-up message) ----- */
+  --toast-bg: #2a1d14;
+  --toast-ink: #fff6ea;
+  --toast-button: rgba(255, 255, 255, 0.14);
+  --toast-button-hover: rgba(255, 255, 255, 0.26);
+  --toast-error-bg: #9f1f14;
+
+  /* ----- Name tags -----
+     One pair per color: a pale background and a dark text color from the
+     same family. src/nameColors.js picks one of these for each name. */
+  --tag-1-bg: #ffe0cc;
+  --tag-1-text: #96330b; /* persimmon */
+  --tag-2-bg: #fbe6ac;
+  --tag-2-text: #774603; /* honey */
+  --tag-3-bg: #e3ecc2;
+  --tag-3-text: #47560f; /* olive */
+  --tag-4-bg: #cdebe4;
+  --tag-4-text: #0d5a51; /* teal */
+  --tag-5-bg: #d8e5f7;
+  --tag-5-text: #234b84; /* blueberry */
+  --tag-6-bg: #ecdbf3;
+  --tag-6-text: #672c80; /* plum */
+  --tag-7-bg: #fbd8e1;
+  --tag-7-text: #9b1542; /* raspberry */
+  --tag-neutral-bg: #ece4d9;
+  --tag-neutral-text: #5a4e43;
+
+  /* ----- Shadows ----- */
+  --shadow-sm: 0 1px 2px rgba(74, 45, 20, 0.07);
+  --shadow-md: 0 1px 2px rgba(74, 45, 20, 0.06),
+    0 10px 28px -12px rgba(74, 45, 20, 0.22);
+  --shadow-lg: 0 2px 4px rgba(74, 45, 20, 0.06),
+    0 28px 60px -24px rgba(74, 45, 20, 0.35);
+
+  /* ----- Corner roundness ----- */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ----- Motion ----- */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1); /* slight overshoot "pop" */
+
+  font-family: var(--font-body);
+}
+
+/* ----- Dark mode -----
+   Same names, different values. Used automatically when the phone or
+   computer is set to dark mode. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #19130f;
+    --bg-glow-1: rgba(234, 88, 12, 0.16);
+    --bg-glow-2: rgba(180, 120, 30, 0.1);
+    --surface: #241b15;
+    --surface-sunken: #2f241c;
+    --surface-hover: #30251d;
+    --surface-done: #201812;
+
+    --ink: #f7ecde;
+    --ink-muted: #c4b2a0;
+    --ink-faint: #a89583;
+
+    --line: #3b2e24;
+    --line-strong: #8f7a67;
+
+    --accent: #f58d50; /* lighter orange, so it takes DARK text */
+    --accent-hover: #ffa36c;
+    --on-accent: #23140b;
+    --accent-ink: #ffa26b;
+    --accent-bright: #f97316;
+    --accent-soft: #3f2416;
+    --accent-soft-hover: #4f2d1b;
+    --accent-soft-ink: #ffb588;
+    --accent-disabled-ink: #b9805f;
+    --ring: rgba(245, 141, 80, 0.3);
+    --focus: #ffa26b;
+
+    --check: #f58d50;
+    --check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2323140b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.4l3 3 6-6.4'/%3E%3C/svg%3E");
+
+    --danger: #ff8f84;
+    --danger-soft: #4a1d18;
+    --success: #7dd3a0;
+
+    /* In dark mode the toast flips to a light card so it still stands out. */
+    --toast-bg: #f7ecde;
+    --toast-ink: #23170f;
+    --toast-button: rgba(42, 29, 20, 0.1);
+    --toast-button-hover: rgba(42, 29, 20, 0.2);
+    --toast-error-bg: #ffd9d3;
+
+    --tag-1-bg: #4c2716;
+    --tag-1-text: #ffb68d;
+    --tag-2-bg: #46350f;
+    --tag-2-text: #f5d179;
+    --tag-3-bg: #343c15;
+    --tag-3-text: #cddc90;
+    --tag-4-bg: #123b36;
+    --tag-4-text: #8adacc;
+    --tag-5-bg: #1c3152;
+    --tag-5-text: #a9c9f6;
+    --tag-6-bg: #3b2247;
+    --tag-6-text: #deb6ef;
+    --tag-7-bg: #4b1b2c;
+    --tag-7-text: #f8abc1;
+    --tag-neutral-bg: #3a3028;
+    --tag-neutral-text: #cfbfae;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.4),
+      0 12px 28px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.4),
+      0 28px 60px -24px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* A stand-in for Fraunces while it downloads: Georgia, nudged to nearly the
+   same size so the page barely moves when the real font arrives. */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia');
+  size-adjust: 103%;
+  ascent-override: 95%;
+  descent-override: 25%;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Stop phones from enlarging text on their own when rotated. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #fff8f0; /* soft cream */
-  color: #2b2018; /* warm dark text */
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  line-height: 1.5;
+  /* Cream paper with two very soft warm glows at the top. */
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 32rem at 100% -8rem, var(--bg-glow-1), transparent 70%),
+    radial-gradient(44rem 26rem at -10% -6rem, var(--bg-glow-2), transparent 70%);
+  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Form controls don't inherit the page font unless told to. */
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft-hover);
+  color: var(--ink);
 }

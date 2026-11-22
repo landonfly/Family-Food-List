@@ -1,18 +1,25 @@
-// A fixed palette of 7 warm name-tag colors. Edit these freely later —
-// each entry has a light background plus a darker text color from the same
-// warm family, so the name stays readable on the tag.
+// A fixed palette of 7 name-tag colors. Each entry has a pale background
+// plus a darker text color from the same family, so the name stays readable
+// on the tag.
+//
+// The actual color values live in src/index.css as design tokens
+// (--tag-1-bg, --tag-1-text, ...). Keeping them there means each tag can
+// have a light-mode and a dark-mode version. Edit the colors in index.css.
 export const NAME_COLORS = [
-  { bg: '#ffe0cc', text: '#c2410c' }, // peach
-  { bg: '#fdebc8', text: '#b45309' }, // apricot
-  { bg: '#fbe8a6', text: '#a16207' }, // honey / amber
-  { bg: '#ffd5cb', text: '#d23f2e' }, // coral
-  { bg: '#ffd6e0', text: '#be123c' }, // rose
-  { bg: '#ecd5c0', text: '#92400e' }, // clay
-  { bg: '#ffd3d3', text: '#c0392b' }, // soft red
+  { bg: 'var(--tag-1-bg)', text: 'var(--tag-1-text)' }, // persimmon
+  { bg: 'var(--tag-2-bg)', text: 'var(--tag-2-text)' }, // honey
+  { bg: 'var(--tag-3-bg)', text: 'var(--tag-3-text)' }, // olive
+  { bg: 'var(--tag-4-bg)', text: 'var(--tag-4-text)' }, // teal
+  { bg: 'var(--tag-5-bg)', text: 'var(--tag-5-text)' }, // blueberry
+  { bg: 'var(--tag-6-bg)', text: 'var(--tag-6-text)' }, // plum
+  { bg: 'var(--tag-7-bg)', text: 'var(--tag-7-text)' }, // raspberry
 ]
 
 // Neutral tag used for older items that have no name.
-export const NEUTRAL_COLOR = { bg: '#ece7e1', text: '#6b6155' }
+export const NEUTRAL_COLOR = {
+  bg: 'var(--tag-neutral-bg)',
+  text: 'var(--tag-neutral-text)',
+}
 
 // Pick a color for a name. The SAME name always gets the SAME color (no
 // randomness), so it's stable across refreshes and identical on every device.

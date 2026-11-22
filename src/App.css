@@ -1,205 +1,387 @@
-/* ===== Layout ===== */
-main {
-  max-width: 520px;
+/* ==========================================================================
+   GrubList styles.
+   Colors, fonts, and shadows come from the design tokens in index.css
+   (anything written as var(--name)). This file is organized top to bottom
+   in roughly the order things appear on screen.
+   ========================================================================== */
+
+/* ===== Page frame =====
+   .shell is the centered column every screen sits in. It is narrow on a
+   phone and grows up to 1120px wide on a computer. */
+.shell {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 16px 64px;
+  padding: 0 20px 96px;
 }
 
 /* ===== Headings ===== */
-h1 {
-  font-size: 1.6rem;
-  line-height: 1.25;
-  margin: 0 0 4px;
-}
-
-.tagline {
-  margin: 0 0 24px;
-  color: #7a6a5d; /* muted warm gray */
-}
-
-/* ===== Add-item / create-list row ===== */
-.add-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 16px 0 28px;
-}
-
-input[type="text"] {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px;
-  font-size: 1rem;
-  border: 1px solid #e7dccd;
-  border-radius: 12px;
-  background: #ffffff;
-}
-
-input[type="text"]:focus {
-  outline: none;
-  border-color: #f97316;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
-}
-
-/* ===== Buttons (primary = orange) ===== */
-button {
-  font-size: 1rem;
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
   font-weight: 600;
-  padding: 14px 18px;
-  min-height: 48px; /* comfortable tap target */
-  border: none;
-  border-radius: 12px;
-  background: #f97316;
-  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  /* Balanced lines look tidier than one long line and one short word. */
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+/* ===== Top strip: logo + "No login needed" ===== */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* comfortable tap target */
+  margin-left: -6px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.logo-mark {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.logo-bubble {
+  fill: var(--accent-bright);
+}
+
+.logo-check {
+  stroke: #ffffff;
+}
+
+.logo-word {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+/* The logo gives a tiny playful tilt when you point at it. */
+.home-link:hover .logo-mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.site-header-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.site-header-note svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-ink);
+}
+
+/* ===== Buttons =====
+   .btn is the main filled orange button. Add a second class to change its
+   look: .btn-tonal (pale orange) or .btn-secondary (outlined). */
+button {
   cursor: pointer;
+  /* Removes the gray flash phones show when you tap something. */
+  -webkit-tap-highlight-color: transparent;
 }
 
-button:hover {
-  background: #ea580c;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px; /* comfortable tap target */
+  padding: 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
 }
 
-button:active {
-  transform: translateY(1px);
+.btn:hover {
+  background: var(--accent-hover);
 }
 
-/* Make the Add / Create button fill the width on mobile. */
-.add-row button {
-  width: 100%;
+/* Buttons press in slightly when tapped. */
+.btn:active {
+  transform: scale(0.97);
 }
 
-/* Secondary button (Share / Copy link): outlined, not filled. */
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* A button that can't be used yet (nothing typed) fades to pale orange. */
+.btn:disabled {
+  background: var(--accent-soft);
+  color: var(--accent-disabled-ink);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Pale orange button (Share). */
+.btn-tonal {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+
+.btn-tonal:hover {
+  background: var(--accent-soft-hover);
+}
+
+/* Outlined button (Copy link, Save). */
 .btn-secondary {
-  display: inline-flex; /* lets the icon sit beside the label */
-  align-items: center; /* vertically center icon with the words */
-  gap: 6px; /* small space between icon and label */
-  background: #ffffff;
-  color: #c2410c;
-  border: 1px solid #f3c9a3;
-  padding: 8px 14px;
-  min-height: 0;
-  font-size: 0.9rem;
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .btn-secondary:hover {
-  background: #fff3e9;
+  background: var(--surface-hover);
+  border-color: var(--ink-muted);
 }
 
-/* Small icon that takes on the button's text color in every state. */
-.btn-secondary svg {
-  width: 16px;
-  height: 16px;
+/* "Copied!" — the button turns green for a moment. */
+.btn-secondary.copied {
+  border-color: var(--success);
+  color: var(--success);
 }
 
-/* ===== List header (title + share / copy link) ===== */
-.list-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+.btn-secondary.copied svg {
+  animation: pop-in 0.3s var(--ease-spring);
 }
 
-/* Keep the Share and Copy link buttons side by side with a small gap. */
-.header-actions {
-  display: flex;
-  flex-wrap: wrap;
+/* A button that looks like a text link (Change, Cancel). */
+.link-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--accent-ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 
-.copied-msg {
-  display: inline-block;
-  margin-left: 8px;
-  color: #16a34a;
-  font-size: 0.9rem;
-  font-weight: 600;
+.link-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
 }
 
-/* ===== Item list ===== */
-ul {
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.item-row {
-  display: flex;
+/* Round icon-only button (edit, delete, remove). */
+.icon-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px;
-  margin-bottom: 10px;
-  background: #ffffff;
-  border: 1px solid #f0e6d8;
-  border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(80, 50, 20, 0.05);
-}
-
-/* Bigger, tappable checkbox tinted to the theme color. */
-.item-check {
-  width: 22px;
-  height: 22px;
+  justify-content: center;
   flex-shrink: 0;
-  accent-color: #f97316;
-  cursor: pointer;
-}
-
-.item-text {
-  flex: 1;
-  font-size: 1.05rem;
-}
-
-/* Checked items: crossed out and dimmed. */
-.item-text.done {
-  text-decoration: line-through;
-  opacity: 0.5;
-}
-
-/* The "who added it" name, shown as a small rounded pill/tag. */
-.item-name {
-  background: #fde6cb; /* soft peach/amber */
-  color: #b45309; /* darker amber text, matches the warm theme */
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 999px; /* fully rounded ends = pill shape */
-  white-space: nowrap;
-}
-
-/* Delete control: small, subtle, turns red on hover. */
-.delete-btn {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  min-height: 0;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  font-size: 1rem;
-  line-height: 1;
-  background: transparent;
-  color: #b9a99b;
+  border: none;
   border-radius: 50%;
+  background: transparent;
+  color: var(--ink-faint);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
 }
 
-.delete-btn:hover {
-  background: #fde8e8;
-  color: #dc2626;
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
 }
 
-/* ===== Empty state ===== */
-.empty {
-  margin-top: 24px;
-  padding: 32px 16px;
-  text-align: center;
-  color: #8a7a6c;
-  background: #fffdfa;
-  border: 1px dashed #ead9c5;
+.icon-btn:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+/* The delete button turns red when you point at it. */
+.icon-btn.delete-btn:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ===== Keyboard focus =====
+   A clear outline around whatever the Tab key has landed on. */
+button:focus-visible,
+a:focus-visible,
+.item-check:focus-visible,
+.text-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Round buttons inside a card draw the outline just inside their edge, so
+   the card's rounded corners can't cut it off. */
+.item-list .icon-btn:focus-visible,
+.recent-lists .icon-btn:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ===== Text inputs ===== */
+.text-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-size: 1rem; /* 16px or more stops iPhones zooming in on focus */
+}
+
+.text-input::placeholder,
+.composer input::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+/* ===== Composer =====
+   The big "type here + button" box used to create a list and to add an
+   item. The box itself draws the border; the input inside is see-through. */
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* When the input inside is focused, the whole box lights up. */
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 4px var(--ring),
+    var(--shadow-sm);
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink on a narrow phone */
+  min-height: 48px;
+  padding: 0 10px 0 12px;
+  border: none;
+  background: transparent;
+  font-size: 1.0625rem;
+  outline: none; /* the box shows the focus ring instead */
+}
+
+.composer .btn {
+  border-radius: 12px;
+}
+
+/* The larger version on the home page. */
+.composer-lg {
+  padding: 8px;
+  border-radius: 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.composer-lg input {
+  min-height: 52px;
+  font-size: 1.125rem;
+}
+
+.composer-lg .btn {
+  min-height: 52px;
   border-radius: 14px;
 }
 
-/* ===== Example prompt chips (home page) ===== */
+/* ===== Home page ===== */
+.home {
+  display: grid;
+  gap: 48px;
+  padding-top: 24px;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  color: var(--accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 11vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+/* "Everyone" in the headline: orange italics. */
+.hero h1 em {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.tagline {
+  max-width: 34em;
+  margin: 18px 0 28px;
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+/* ----- Example prompt chips ----- */
 .examples-label {
-  margin: 0 0 8px;
-  color: #7a6a5d;
-  font-size: 0.9rem;
+  margin: 22px 0 10px;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
 }
 
 .examples {
@@ -208,18 +390,894 @@ ul {
   gap: 8px;
 }
 
-/* Small, soft, tappable chip — overrides the default orange button look. */
 .chip {
-  background: #fff3e3;
-  color: #b45309;
-  border: 1px solid #f3c9a3;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9375rem;
   font-weight: 500;
-  font-size: 0.9rem;
-  padding: 8px 14px;
-  min-height: 0;
-  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s var(--ease-out);
 }
 
 .chip:hover {
-  background: #ffe9d2;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  transform: translateY(-1px);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+/* ----- The pretend list picture (first visit only) ----- */
+.preview {
+  position: relative;
+  max-width: 420px;
+  margin: 8px auto 40px;
+  padding: 0 6px;
+}
+
+.preview-card {
+  padding: 22px 20px 12px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  transform: rotate(1.5deg);
+  animation: rise-in 0.6s var(--ease-out) both;
+}
+
+.preview-title {
+  margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.preview-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9688rem;
+}
+
+.preview-check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.preview-check.checked {
+  border-color: var(--check);
+  background: var(--check) var(--check-mark) center / 14px no-repeat;
+}
+
+.preview-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.preview-text.done {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+}
+
+/* The floating "Grandma added…" bubble. */
+.preview-bubble {
+  position: absolute;
+  left: -4px;
+  bottom: -34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transform: rotate(-3deg);
+  animation: bubble-in 0.5s var(--ease-spring) 0.45s both;
+}
+
+/* ----- "Your lists" ----- */
+.recent h2 {
+  margin-bottom: 14px;
+  font-size: 1.5rem;
+}
+
+.recent-lists {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.recent-row + .recent-row {
+  border-top: 1px solid var(--line);
+}
+
+.recent-row:hover {
+  background: var(--surface-hover);
+}
+
+.recent-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 8px 14px 18px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Keep the focus outline inside the card so it isn't cut off. */
+.recent-link:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-md);
+}
+
+.recent-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.recent-meta {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.recent-note {
+  margin-top: 12px;
+  padding: 0 4px;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+/* ----- How it works (three steps) ----- */
+.steps ol {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.step-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.steps h3 {
+  margin: 2px 0 4px;
+  font-size: 1.1875rem;
+}
+
+.steps p {
+  color: var(--ink-muted);
+  font-size: 0.9688rem;
+}
+
+/* ===== List page ===== */
+.list-layout {
+  display: grid;
+  gap: 24px;
+  padding-top: 12px;
+}
+
+/* .list-items is measured so the rows inside can rearrange themselves
+   when there's room (see "@container" further down). */
+.list-items {
+  container-type: inline-size;
+  min-width: 0; /* lets long item text wrap instead of stretching the page */
+}
+
+.list-header h1 {
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+/* ----- "7 items · 2 checked off" + progress bar ----- */
+.list-progress {
+  margin-top: 14px;
+}
+
+.list-count {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.progress-track {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bright);
+  /* The bar glides to its new length when something is checked off. */
+  transition: width 0.4s var(--ease-out);
+}
+
+/* ----- Share / Copy link ----- */
+.header-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* Both buttons share the row equally. */
+.header-actions .btn {
+  flex: 1;
+}
+
+/* ----- The "add an item" card ----- */
+.add-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 14px;
+}
+
+/* ----- Name ("Adding as …") ----- */
+.name-display {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.name-form {
+  margin-bottom: 10px;
+}
+
+.name-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.name-form .hint {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.name-form-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.name-form-row .text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ----- The items ----- */
+.item-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 2px;
+  padding: 4px 6px 4px 16px;
+  /* New rows slide in gently. */
+  animation: row-in 0.3s var(--ease-out) both;
+  transition: background-color 0.2s ease;
+}
+
+.item-row + .item-row {
+  border-top: 1px solid var(--line);
+}
+
+/* A faint highlight under the mouse makes it clear which row the buttons
+   on the right belong to. (Only on devices that have a mouse.) */
+@media (hover: hover) {
+  .item-row:not(.editing):hover {
+    background: var(--surface-hover);
+  }
+}
+
+/* Holds the checkbox + text, with the name tag underneath. */
+.item-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+/* The checkbox and text together are one big tap target. */
+.item-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+/* The checkbox: a round box we draw ourselves. It is still a real
+   checkbox underneath, so keyboards and screen readers work as usual. */
+.item-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface) center / 16px no-repeat;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.item-main:hover .item-check {
+  border-color: var(--check);
+}
+
+.item-check:checked {
+  border-color: var(--check);
+  background-color: var(--check);
+  background-image: var(--check-mark);
+  animation: pop-in 0.3s var(--ease-spring);
+}
+
+.item-text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 1px;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+/* Checked items: crossed out and quieter (but still readable). */
+.item-text.done {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+}
+
+.item-row.checked {
+  background: var(--surface-done);
+}
+
+/* A "Checked off" label above the first checked item. Items are sorted so
+   that checked ones come last, so this divides the list in two. */
+.item-row:not(.checked) + .item-row.checked::before,
+.item-row.checked:first-child::before {
+  content: 'Checked off';
+  flex-basis: calc(100% + 22px);
+  margin: -4px -6px 4px -16px;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The "who added it" name, shown as a small rounded tag. Its colors are
+   set per name (see nameColors.js). */
+.item-name {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* On a phone the tag sits under the text, lined up with it
+   (26px checkbox + 14px gap = 40px). */
+.item-body > .item-name {
+  margin: -4px 0 8px 40px;
+  max-width: calc(100% - 40px);
+}
+
+/* When the list is wide enough, the tag moves up beside the text.
+   ("@container" measures the list itself rather than the whole screen.) */
+@container (min-width: 500px) {
+  .item-body {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .item-body > .item-name {
+    flex-shrink: 0;
+    margin: 0 6px 0 0;
+    max-width: 40%;
+  }
+}
+
+/* ----- Editing an item ----- */
+.item-row.editing {
+  padding: 10px 12px;
+  background: var(--accent-soft);
+}
+
+.item-edit-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.item-edit-form .text-input {
+  flex: 1 1 260px; /* takes its own line when the row is narrow */
+}
+
+/* ----- Empty list ----- */
+.empty {
+  padding: 40px 24px 44px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.empty-title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.empty-text {
+  max-width: 26em;
+  margin: 6px auto 0;
+  color: var(--ink-muted);
+}
+
+/* ===== Status screens (not found, couldn't load) ===== */
+.status-main {
+  display: grid;
+  place-items: center;
+  padding-top: clamp(24px, 10vh, 96px);
+}
+
+.status-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 28px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  animation: rise-in 0.4s var(--ease-out) both;
+}
+
+.status-card h1 {
+  margin-top: 20px;
+  font-size: 1.875rem;
+}
+
+.status-text {
+  margin: 10px auto 26px;
+  max-width: 28em;
+  color: var(--ink-muted);
+}
+
+/* The round picture at the top of status and empty screens. */
+.status-icon {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+}
+
+.status-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* ===== Loading placeholders =====
+   Soft blocks shaped like the real page, with a light sweeping across. */
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--surface-sunken) 25%,
+    var(--line) 50%,
+    var(--surface-sunken) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 44px;
+}
+
+.skeleton-line {
+  width: 45%;
+  height: 16px;
+  margin-top: 16px;
+}
+
+.skeleton-actions {
+  height: 48px;
+  margin-top: 18px;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-input {
+  height: 62px;
+  margin-top: 30px;
+  border-radius: 18px;
+}
+
+.skeleton-sheet {
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.skeleton-row {
+  height: 26px;
+  margin: 18px 0;
+}
+
+/* Rows of slightly different lengths look more like real items. */
+.skeleton-row:nth-child(1) {
+  width: 62%;
+}
+.skeleton-row:nth-child(2) {
+  width: 84%;
+}
+.skeleton-row:nth-child(3) {
+  width: 48%;
+}
+.skeleton-row:nth-child(4) {
+  width: 70%;
+}
+
+/* ===== Toast (pop-up message at the bottom) ===== */
+.toast-region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 480px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 18px;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: toast-in 0.28s var(--ease-spring);
+}
+
+.toast-error {
+  background: var(--toast-error-bg);
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.toast-message {
+  flex: 1;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.toast-action,
+.toast-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--toast-button);
+  color: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  transition: background-color 0.15s ease;
+}
+
+.toast-close {
+  padding: 0;
+  background: transparent;
+}
+
+.toast-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toast-action:hover,
+.toast-close:hover {
+  background: var(--toast-button-hover);
+}
+
+/* On the toast, the focus outline matches the toast's own text color. */
+.toast button:focus-visible {
+  outline-color: currentColor;
+}
+
+/* ===== Shared helpers ===== */
+
+/* Hidden on screen, but still read out by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== Bigger screens ===== */
+
+/* Tablets and up: the three steps sit side by side. */
+@media (min-width: 720px) {
+  .shell {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .site-header {
+    padding: 22px 0;
+  }
+
+  .steps ol {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-top: 36px;
+  }
+}
+
+/* Computers: two columns instead of one long phone-shaped strip. */
+@media (min-width: 960px) {
+  /* Home: headline and form on the left, lists (or the picture) on the
+     right, steps underneath both. */
+  .home {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 72px 72px;
+    padding-top: 56px;
+  }
+
+  .steps {
+    grid-column: 1 / -1;
+  }
+
+  .preview {
+    margin: 0 0 34px auto;
+  }
+
+  .preview-card {
+    transform: rotate(2.5deg);
+  }
+
+  /* List: title, sharing, and the add box stay put on the left while the
+     items scroll on the right. */
+  .list-layout {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
+    padding-top: 40px;
+  }
+
+  .list-side {
+    position: sticky;
+    top: 32px;
+  }
+
+  .list-header h1 {
+    font-size: clamp(2.5rem, 3.6vw, 3.25rem);
+  }
+
+  .add-panel {
+    margin-top: 28px;
+  }
+
+  .empty {
+    padding: 72px 24px 76px;
+  }
+}
+
+/* ===== Animations ===== */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Some people get dizzy from movement and ask their device to reduce it.
+   For them, switch every animation and slide off. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Windows "high contrast" mode strips our hand-drawn checkbox colors, so
+   hand the checkbox back to the system there. */
+@media (forced-colors: active) {
+  .item-check {
+    appearance: auto;
+    -webkit-appearance: auto;
+  }
 }
